@@ -797,7 +797,7 @@ html.menu-open, .menu-open body { overflow: hidden; }
 .modal.is-open { visibility: visible; }
 .modal.is-open .modal-bg { opacity: 1; }
 .modal.is-open .modal-panel { opacity: 1; transform: none; }
-.modal-lock { overflow: hidden; }
+.modal-lock { overflow: hidden; }   /* html に付ける（body に付けても、後ろのページは止まらない） */
 .modal-close { position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; border-radius: 50%; background: rgba(var(--ink-rgb), .7); z-index: 3; border: 1px solid var(--line); }
 .modal-close span { position: absolute; left: 13px; right: 13px; top: 21px; height: 1.5px; background: var(--text); rotate: 45deg; }
 .modal-close span + span { rotate: -45deg; }
@@ -933,6 +933,10 @@ html.menu-open, .menu-open body { overflow: hidden; }
 .copyright small { display: block; margin-top: 8px; font-size: 10px; letter-spacing: .04em; opacity: .8; }
 @media (max-width: 860px) {
   .footer-inner { grid-template-columns: 1fr; }
+}
+/* 左下の「見つけた数」が出ているときは、その分の余白をあけて、商標の文に重ならないようにする */
+@media (max-width: 960px) {
+  body:has(.g-chip.is-on) .copyright { padding-bottom: 68px; }
 }
 
 

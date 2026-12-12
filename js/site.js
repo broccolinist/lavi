@@ -267,12 +267,12 @@ function setupReleaseModal() {
         <div class="stream-list">${streamButtons(release)}</div>
       </div>`;
     modal.classList.add('is-open');
-    document.body.classList.add('modal-lock');
+    document.documentElement.classList.add('modal-lock');
     history.replaceState(null, '', '#' + id);
   };
   const close = () => {
     modal.classList.remove('is-open');
-    document.body.classList.remove('modal-lock');
+    document.documentElement.classList.remove('modal-lock');
     setTimeout(() => { body.innerHTML = ''; }, 400);   // 閉じる動きが終わってから中身を消す
     history.replaceState(null, '', location.pathname);
   };
