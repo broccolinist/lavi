@@ -1038,7 +1038,7 @@ html.menu-open, .menu-open body { overflow: hidden; }
 .g-walker { position: fixed; left: 0; bottom: 0; z-index: 80; pointer-events: none; will-change: transform; }
 .g-walker-body { display: block; pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .g-walker img { display: block; height: 92px; width: auto; transform-origin: 50% 100%; animation: g-walk .46s steps(2) infinite; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .5)); }
-.g-walker.is-left img { scale: -1 1; }
+.g-walker.is-right img { scale: -1 1; }   /* 元の絵が左向きなので、右へ歩くときだけ裏返す */
 @keyframes g-walk { 0% { transform: translateY(0) rotate(-2.5deg); } 50% { transform: translateY(-5px) rotate(2.5deg); } }
 .g-walker.is-stop img { animation: g-walk-stop .5s var(--ease) 1; }
 @keyframes g-walk-stop { 0% { transform: translateY(0); } 40% { transform: translateY(-14px); } 100% { transform: translateY(0); } }

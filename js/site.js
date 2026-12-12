@@ -727,7 +727,7 @@ function setupFriends() {
       <p class="g-clear-label">ALL FOUND</p>
       <div class="g-clear-friends">
         <img src="img/sprite/friend_1.png" alt="" loading="lazy"><img src="img/sprite/friend_2.png" alt="" loading="lazy">
-        <img src="img/sprite/lavi_full.png" alt="" class="is-lavi" loading="lazy">
+        <img src="img/sprite/lavi_normal_full.png" alt="" class="is-lavi" loading="lazy">
         <img src="img/sprite/friend_3.png" alt="" loading="lazy"><img src="img/sprite/friend_4.png" alt="" loading="lazy">
       </div>
       <p class="g-clear-text">……ぜんぶ、見つけてくれたんだね。<br>ありがとう。</p>
@@ -794,7 +794,7 @@ function setupWalker() {
     if (document.hidden) { schedule(); return; }
     const toLeft = Math.random() < 0.5;
     const el = document.createElement('div');
-    el.className = 'g-walker' + (toLeft ? ' is-left' : '');
+    el.className = 'g-walker' + (toLeft ? '' : ' is-right');
     el.innerHTML = '<button type="button" class="g-walker-body" aria-label="ラヴィ"><span class="g-walker-say"></span><img src="img/sprite/lavi_full.png" alt="" draggable="false"></button>';
     document.body.append(el);
     const left = -WIDTH - 10, right = innerWidth + 10;
