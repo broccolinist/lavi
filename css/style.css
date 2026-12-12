@@ -529,7 +529,8 @@ html.menu-open, .menu-open body { overflow: hidden; }
   scrollbar-width: thin; scrollbar-color: rgba(var(--sky-rgb), .35) transparent;
 }
 .release-scroller > * { scroll-snap-align: start; }
-.release-card { text-align: left; display: block; width: 100%; }
+/* align-self … 高さが余ると、ボタンの中身がたて中央に寄ってジャケットの頭がずれるので、上にそろえる */
+.release-card { text-align: left; display: block; width: 100%; align-self: start; }
 .release-jacket { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 4px; background: var(--ink-2); box-shadow: 0 -1px 0 rgba(var(--text-rgb), .7); }
 .release-jacket img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease), filter .6s; }
 .release-jacket::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); border-radius: inherit; }
@@ -588,17 +589,21 @@ html.menu-open, .menu-open body { overflow: hidden; }
 .video-grid > :not(.is-main) { aspect-ratio: auto; }
 /* サムネイルは枠に合わせて敷くだけにする（画像の元の縦横比で、枠の高さが変わってしまうのを防ぐ） */
 .video-card > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
-.video-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(var(--ink-rgb), .85), transparent 55%); }
 .video-card:hover > img { transform: scale(1.05); }
-/* 動画のタイトルと公開日 */
+/* 動画のタイトルと公開日。絵の明るさや絵の中の文字に負けないよう、文字の高さに合わせた濃い帯を敷く */
 .video-card .cap {
-  position: absolute; left: 20px; right: 20px; bottom: 16px; z-index: 1; display: flex; align-items: flex-end; gap: 12px;
+  position: absolute; inset: auto 0 0; z-index: 1; padding: 30px 20px 14px;
+  background: linear-gradient(to top, rgba(var(--ink-rgb), .92) calc(100% - 30px), transparent);
+  display: flex; align-items: flex-end; gap: 12px;
   font-family: var(--f-ja); font-size: 14px; letter-spacing: .04em; font-weight: 700;
 }
 .video-card .cap .brand-icon { flex: none; }
 .video-card .cap-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.5; overflow: hidden; text-overflow: ellipsis; }
-.video-card .cap-text small { font-family: var(--f-ja); font-weight: 400; font-size: 11px; color: var(--mute); letter-spacing: .06em; }
-.video-grid > :not(.is-main) .cap { font-size: 12.5px; }
+.video-card .cap-text small { font-family: var(--f-ja); font-weight: 400; font-size: 11px; color: var(--text); letter-spacing: .06em; }
+.video-card .cap-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+/* 小さいカードは題名を1行にして、絵を隠しすぎないようにする */
+.video-grid > :not(.is-main) .cap { font-size: 12.5px; padding: 18px 14px 8px; background: linear-gradient(to top, rgba(var(--ink-rgb), .92) calc(100% - 18px), transparent); }
+.video-grid > :not(.is-main) .cap-title { -webkit-line-clamp: 1; word-break: break-all; }
 .video-card iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; z-index: 2; }
 @media (min-width: 761px) { .video-card.is-clone { display: none; } }  /* 写しはスマホの回転式だけで使う */
 @media (max-width: 760px) {
@@ -617,14 +622,14 @@ html.menu-open, .menu-open body { overflow: hidden; }
   .video-grid > .video-card.is-active { opacity: 1; transform: none; }
   /* 前後の動画は94%に縮むので、YouTube のマークは26pxにして縮んでも24px以上に保つ */
   .video-grid .video-card .cap .brand-icon.is-wide { height: 26px; }
-  .video-card .cap { left: 12px; bottom: 8px; }
+  .video-grid > .video-card .cap { font-size: 13px; padding: 18px 12px 8px; background: linear-gradient(to top, rgba(var(--ink-rgb), .92) calc(100% - 18px), transparent); }
+  .video-grid > .video-card .cap-title { -webkit-line-clamp: 1; word-break: break-all; }
 }
 
 /* ---- SHORTS（縦長の動画を4本並べる。スマホは横スクロール） ---- */
 .shorts-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
 .video-card.is-short { aspect-ratio: 9 / 16; }
-.video-card.is-short .cap { left: 14px; right: 14px; bottom: 14px; gap: 10px; font-size: 12.5px; }
-.video-card.is-short .cap-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.video-card.is-short .cap { padding: 30px 14px 12px; gap: 10px; font-size: 12.5px; }
 @media (max-width: 760px) {
   .shorts-grid {
     display: flex; gap: 12px; margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad);

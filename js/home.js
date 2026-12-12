@@ -62,7 +62,7 @@ async function renderVideos() {
     <a class="video-card${isClone ? ' is-clone' : i === 0 ? ' is-main' : ''}" href="https://youtu.be/${video.id}" data-yt="${video.id}" ${NEW_TAB}${isClone ? ' tabindex="-1" aria-hidden="true"' : ''}>
       <img src="https://i.ytimg.com/vi/${video.id}/${i === 0 ? 'maxresdefault' : 'hqdefault'}.jpg" alt="${esc(video.title)}" loading="lazy"
         ${ytThumbFallback(video.id)}>
-      <span class="cap">${ICON.youtube}<span class="cap-text">${esc(video.title)}${video.published ? `<small>${video.published}</small>` : ''}</span></span>
+      <span class="cap">${ICON.youtube}<span class="cap-text"><span class="cap-title">${esc(video.title)}</span>${video.published ? `<small>${video.published}</small>` : ''}</span></span>
     </a>`).join('');
 
   const grid = document.getElementById('home-videos');
